@@ -118,10 +118,14 @@
     .pill-group { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 6px; }
     .pill-group input { position: absolute; opacity: 0; pointer-events: none; }
     .pill {
-        display: flex; align-items: center; justify-content: center; gap: 6px;
+        display: flex; align-items: center; justify-content: center; gap: 4px;
         width: 100%; height: 48px; border: 1px solid #eaeaea; background: #f8f9fa; border-radius: 999px;
         padding: 0 8px; font-size: 13.5px; line-height: 1; cursor: pointer; color: #666;
         transition: all .15s ease;
+    }
+    .pill .picon {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 22px; flex-shrink: 0;
     }
     .pill-group input:checked + .pill { background: var(--primary-color); border-color: var(--primary-color); color: #fff; }
     .pill-group input:focus-visible + .pill { box-shadow: 0 0 0 3px rgba(20,42,70,0.15); }
@@ -257,16 +261,16 @@
             <label>รู้จัก WIT ONE จากช่องทางใด<span class="req">*</span></label>
             <div class="pill-group" id="sourceGroup">
                 <input type="radio" name="entry.34040224" value="Facebook" id="srcFb">
-                <label for="srcFb" class="pill">📘 Facebook</label>
+                <label for="srcFb" class="pill"><span class="picon">📘</span> Facebook</label>
 
                 <input type="radio" name="entry.34040224" value="Instagram" id="srcIg">
-                <label for="srcIg" class="pill">📸 Instagram</label>
+                <label for="srcIg" class="pill"><span class="picon">📸</span> Instagram</label>
 
                 <input type="radio" name="entry.34040224" value="เพื่อนแนะนำ" id="srcFriend">
-                <label for="srcFriend" class="pill">🧑‍🤝‍🧑 เพื่อนแนะนำ</label>
+                <label for="srcFriend" class="pill"><span class="picon">🧑‍🤝‍🧑</span> เพื่อนแนะนำ</label>
 
                 <input type="radio" name="entry.34040224" value="อื่นๆ" id="srcOther">
-                <label for="srcOther" class="pill">✨ อื่นๆ</label>
+                <label for="srcOther" class="pill"><span class="picon">✨</span> อื่นๆ</label>
             </div>
             <div class="field-error" id="err-source">⚠️ กรุณาเลือกคำตอบก่อนส่งนะคะ</div>
 
