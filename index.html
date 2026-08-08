@@ -11,6 +11,7 @@
         --primary-color: #142a46; /* น้ำเงินกรมท่า */
         --accent-gold: #ab9575;   /* ทอง/เบจ */
         --accent-green: #508b2b;  /* เขียว */
+        --error-red: #c0392b;
         --white: #ffffff;
     }
     * { box-sizing: border-box; }
@@ -68,7 +69,7 @@
         color: var(--primary-color); margin: 16px 0 6px;
     }
     label:first-of-type { margin-top: 2px; }
-    .req { color: var(--accent-green); margin-left: 2px; }
+    .req { color: var(--error-red); margin-left: 2px; }
     .hint { font-size: 12px; color: #888; margin: -2px 0 6px; }
 
     input[type="text"], input[type="tel"], input[type="date"], textarea {
@@ -78,12 +79,24 @@
         padding: 12px 14px; outline: none;
         transition: border-color .15s ease, box-shadow .15s ease;
     }
-    textarea { resize: vertical; min-height: 70px; font-weight: 400; }
+    textarea { resize: vertical; min-height: 70px; font-weight: 400; font-family: 'Prompt', sans-serif; }
+    textarea.textarea-lg { min-height: 130px; }
     input:focus-visible, textarea:focus-visible {
         border-color: var(--primary-color);
         box-shadow: 0 0 0 3px rgba(20, 42, 70, 0.1);
     }
     input::placeholder, textarea::placeholder { color: #a9a9a9; font-weight: 300; }
+
+    /* Validation states -> like Google Forms */
+    input.invalid, textarea.invalid { border-color: var(--error-red) !important; background: #fff6f5; }
+    .pkg-grid.invalid, .pill-group.invalid, .consent.invalid {
+        outline: 1.5px solid var(--error-red); outline-offset: 8px; border-radius: 10px;
+    }
+    .field-error {
+        display: none; align-items: center; gap: 4px;
+        color: var(--error-red); font-size: 12.5px; margin-top: 7px; font-weight: 400;
+    }
+    .field-error.show { display: flex; }
 
     /* Package picker -> styled like info-box, selected = green */
     .pkg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 6px; }
@@ -101,13 +114,13 @@
     .pkg-grid input:checked + .pkg-card .n { color: var(--accent-green); }
     .pkg-grid input:focus-visible + .pkg-card { box-shadow: 0 0 0 3px rgba(80,139,43,0.15); }
 
-    /* Source pills -> navy outline, selected = filled navy */
-    .pill-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    /* Source pills -> equal-size 2-column grid so every pill matches width */
+    .pill-group { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 6px; }
     .pill-group input { position: absolute; opacity: 0; pointer-events: none; }
     .pill {
-        display: inline-flex; align-items: center; gap: 6px;
-        border: 1px solid #eaeaea; background: #f8f9fa; border-radius: 999px;
-        padding: 9px 16px; font-size: 13.5px; cursor: pointer; color: #666;
+        display: flex; align-items: center; justify-content: center; gap: 6px;
+        width: 100%; height: 48px; border: 1px solid #eaeaea; background: #f8f9fa; border-radius: 999px;
+        padding: 0 8px; font-size: 13.5px; line-height: 1; cursor: pointer; color: #666;
         transition: all .15s ease;
     }
     .pill-group input:checked + .pill { background: var(--primary-color); border-color: var(--primary-color); color: #fff; }
@@ -167,39 +180,50 @@
     <form id="witForm"
           action="https://docs.google.com/forms/d/e/1FAIpQLSegkc4Utgdo0N6X4_bRyJUhc8sb5HzHiXSw6CsaEd9qPhiJTg/formResponse"
           method="POST"
-          target="hidden_iframe">
+          target="hidden_iframe"
+          novalidate>
 
         <h2 class="section-title">👤 ข้อมูลผู้เรียน</h2>
         <div class="form-card">
             <label>ชื่อเล่นน้อง<span class="req">*</span></label>
-            <input type="text" name="entry.34001935" required placeholder="เช่น น้องมิว">
+            <input type="text" id="nicknameInput" name="entry.34001935" placeholder="เช่น น้องมิว">
+            <div class="field-error" id="err-nickname">⚠️ กรุณากรอกข้อมูลนี้ก่อนส่งนะคะ</div>
 
             <label>โรงเรียน / ระดับชั้น<span class="req">*</span></label>
-            <input type="text" name="entry.1702565342" required placeholder="เช่น ร.ร.ขอนแก่นวิทยายน / ม.3">
+            <input type="text" id="schoolInput" name="entry.1702565342" placeholder="เช่น ร.ร.ขอนแก่นวิทยายน / ม.3">
+            <div class="field-error" id="err-school">⚠️ กรุณากรอกข้อมูลนี้ก่อนส่งนะคะ</div>
 
             <label>จำนวนผู้เรียน<span class="req">*</span></label>
             <div class="hint">หากน้องแต่ละคนเรียนคนละวิชา/เวลา กรุณากรอกฟอร์มแยกทีละคนนะคะ 💙</div>
-            <input type="text" name="entry.865359763" required placeholder="เช่น 1 คน">
+            <input type="text" id="countInput" name="entry.865359763" placeholder="เช่น 1 คน">
+            <div class="field-error" id="err-count">⚠️ กรุณากรอกข้อมูลนี้ก่อนส่งนะคะ</div>
         </div>
 
         <h2 class="section-title">📚 ข้อมูลการเรียน</h2>
         <div class="form-card gold-border">
             <label>วิชา และ เนื้อหาที่อยากเรียน<span class="req">*</span></label>
-            <input type="text" name="entry.530256367" required placeholder="เช่น คณิต ปูพื้นฐาน, ติวสอบกลางภาค">
+            <div class="hint">พิมพ์ได้หลายวิชาเลยค่ะ กด Enter ขึ้นบรรทัดใหม่ได้</div>
+            <textarea class="textarea-lg" id="subjectInput" name="entry.530256367" placeholder="เช่น
+- คณิต ปูพื้นฐาน ม.2
+- ภาษาอังกฤษ แกรมมาร์เบื้องต้น
+- ติวสอบเข้า ม.4"></textarea>
+            <div class="field-error" id="err-subject">⚠️ กรุณากรอกข้อมูลนี้ก่อนส่งนะคะ</div>
 
             <label>วันและเวลาที่สะดวกเรียน<span class="req">*</span></label>
-            <input type="text" name="entry.652092014" required placeholder="เช่น คณิต เสาร์ 18.00-19.00">
+            <input type="text" id="scheduleInput" name="entry.652092014" placeholder="เช่น คณิต เสาร์ 18.00-19.00">
+            <div class="field-error" id="err-schedule">⚠️ กรุณากรอกข้อมูลนี้ก่อนส่งนะคะ</div>
 
             <label>วันที่พร้อมเริ่มเรียน<span class="req">*</span></label>
-            <input type="date" id="startDate" required>
+            <input type="date" id="startDate">
+            <div class="field-error" id="err-date">⚠️ กรุณาเลือกวันที่ก่อนส่งนะคะ</div>
             <input type="hidden" id="date_year" name="entry.967698225_year">
             <input type="hidden" id="date_month" name="entry.967698225_month">
             <input type="hidden" id="date_day" name="entry.967698225_day">
 
             <label>สนใจแพ็กเกจ<span class="req">*</span></label>
-            <div class="pkg-grid">
+            <div class="pkg-grid" id="packageGroup">
                 <div>
-                    <input type="radio" name="entry.54012991" value="ทดลอง 1 ชม." id="pkg1" required>
+                    <input type="radio" name="entry.54012991" value="ทดลอง 1 ชม." id="pkg1">
                     <label for="pkg1" class="pkg-card"><span class="n">1</span>ทดลอง (ชม.)</label>
                 </div>
                 <div>
@@ -211,6 +235,7 @@
                     <label for="pkg20" class="pkg-card"><span class="n">20</span>ชั่วโมง</label>
                 </div>
             </div>
+            <div class="field-error" id="err-package">⚠️ กรุณาเลือกแพ็กเกจก่อนส่งนะคะ</div>
         </div>
 
         <h2 class="section-title">📞 ข้อมูลการติดต่อ</h2>
@@ -222,14 +247,16 @@
             <input type="text" name="entry.1671154467" placeholder="LINE ID">
 
             <label>เบอร์โทรศัพท์ของผู้ปกครอง<span class="req">*</span></label>
-            <input type="tel" name="entry.529832383" required placeholder="0xx-xxx-xxxx">
+            <input type="tel" id="parentPhoneInput" name="entry.529832383" placeholder="0xx-xxx-xxxx">
+            <div class="field-error" id="err-parentPhone">⚠️ กรุณากรอกข้อมูลนี้ก่อนส่งนะคะ</div>
 
             <label>LINE ID ของผู้ปกครอง<span class="req">*</span></label>
-            <input type="text" name="entry.1329247105" required placeholder="LINE ID">
+            <input type="text" id="parentLineInput" name="entry.1329247105" placeholder="LINE ID">
+            <div class="field-error" id="err-parentLine">⚠️ กรุณากรอกข้อมูลนี้ก่อนส่งนะคะ</div>
 
             <label>รู้จัก WIT ONE จากช่องทางใด<span class="req">*</span></label>
-            <div class="pill-group">
-                <input type="radio" name="entry.34040224" value="Facebook" id="srcFb" required>
+            <div class="pill-group" id="sourceGroup">
+                <input type="radio" name="entry.34040224" value="Facebook" id="srcFb">
                 <label for="srcFb" class="pill">📘 Facebook</label>
 
                 <input type="radio" name="entry.34040224" value="Instagram" id="srcIg">
@@ -241,6 +268,7 @@
                 <input type="radio" name="entry.34040224" value="อื่นๆ" id="srcOther">
                 <label for="srcOther" class="pill">✨ อื่นๆ</label>
             </div>
+            <div class="field-error" id="err-source">⚠️ กรุณาเลือกคำตอบก่อนส่งนะคะ</div>
 
             <label>ความต้องการเพิ่มเติม (ถ้ามี)</label>
             <textarea name="entry.445854375" placeholder="เช่น ขอพี่ติวผู้หญิง/ผู้ชาย / ขอเลือกพี่ติวเตอร์"></textarea>
@@ -248,12 +276,13 @@
 
         <h2 class="section-title">💙 ก่อนส่งใบสมัคร</h2>
         <div class="form-card gold-border">
-            <div class="consent">
-                <input type="checkbox" name="entry.254056922" value="ยอมรับ" id="consent" required>
+            <div class="consent" id="consentGroup">
+                <input type="checkbox" name="entry.254056922" value="ยอมรับ" id="consent">
                 <label for="consent">
                     ฉันได้อ่านและยอมรับ<a href="https://witonetutoring.github.io/T-C/" target="_blank" rel="noopener">เงื่อนไขการให้บริการของ WIT ONE</a>แล้ว<span class="req">*</span>
                 </label>
             </div>
+            <div class="field-error" id="err-consent">⚠️ กรุณายอมรับเงื่อนไขก่อนส่งนะคะ</div>
         </div>
 
         <button type="submit" class="cta-btn">ส่งใบสมัครเรียน</button>
@@ -275,7 +304,80 @@
     const form = document.getElementById('witForm');
     const dateInput = document.getElementById('startDate');
 
-    form.addEventListener('submit', function () {
+    const requiredFields = [
+        { type: 'text', el: document.getElementById('nicknameInput'), err: 'err-nickname' },
+        { type: 'text', el: document.getElementById('schoolInput'), err: 'err-school' },
+        { type: 'text', el: document.getElementById('countInput'), err: 'err-count' },
+        { type: 'text', el: document.getElementById('subjectInput'), err: 'err-subject' },
+        { type: 'text', el: document.getElementById('scheduleInput'), err: 'err-schedule' },
+        { type: 'date', el: document.getElementById('startDate'), err: 'err-date' },
+        { type: 'radio', name: 'entry.54012991', group: document.getElementById('packageGroup'), err: 'err-package' },
+        { type: 'text', el: document.getElementById('parentPhoneInput'), err: 'err-parentPhone' },
+        { type: 'text', el: document.getElementById('parentLineInput'), err: 'err-parentLine' },
+        { type: 'radio', name: 'entry.34040224', group: document.getElementById('sourceGroup'), err: 'err-source' },
+        { type: 'checkbox', el: document.getElementById('consent'), group: document.getElementById('consentGroup'), err: 'err-consent' }
+    ];
+
+    function clearField(f) {
+        if (f.el) f.el.classList.remove('invalid');
+        if (f.group) f.group.classList.remove('invalid');
+        document.getElementById(f.err).classList.remove('show');
+    }
+
+    function clearAllErrors() {
+        requiredFields.forEach(clearField);
+    }
+
+    function validateForm() {
+        clearAllErrors();
+        let firstInvalidTarget = null;
+
+        requiredFields.forEach(f => {
+            let isInvalid = false;
+
+            if (f.type === 'text' || f.type === 'date') {
+                isInvalid = !f.el.value.trim();
+                if (isInvalid) f.el.classList.add('invalid');
+            } else if (f.type === 'radio') {
+                isInvalid = !document.querySelector('input[name="' + f.name + '"]:checked');
+                if (isInvalid) f.group.classList.add('invalid');
+            } else if (f.type === 'checkbox') {
+                isInvalid = !f.el.checked;
+                if (isInvalid) f.group.classList.add('invalid');
+            }
+
+            if (isInvalid) {
+                document.getElementById(f.err).classList.add('show');
+                if (!firstInvalidTarget) firstInvalidTarget = f.group || f.el;
+            }
+        });
+
+        if (firstInvalidTarget) {
+            firstInvalidTarget.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            if (typeof firstInvalidTarget.focus === 'function') {
+                firstInvalidTarget.focus({ preventScroll: true });
+            }
+            return false;
+        }
+        return true;
+    }
+
+    // live-clear errors as the person fixes each field
+    requiredFields.forEach(f => {
+        const clear = () => clearField(f);
+        if (f.type === 'text' || f.type === 'date') {
+            f.el.addEventListener('input', clear);
+        } else if (f.type === 'radio') {
+            document.querySelectorAll('input[name="' + f.name + '"]').forEach(r => r.addEventListener('change', clear));
+        } else if (f.type === 'checkbox') {
+            f.el.addEventListener('change', clear);
+        }
+    });
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!validateForm()) return;
+
         if (dateInput.value) {
             const [y, m, d] = dateInput.value.split('-');
             document.getElementById('date_year').value = y;
@@ -283,6 +385,7 @@
             document.getElementById('date_day').value = parseInt(d, 10);
         }
         submitted = true;
+        form.submit(); // native submit -> does not re-trigger this listener
     });
 
     function handleIframeLoad() {
