@@ -195,18 +195,19 @@
 
         <h2 class="section-title">👤 ข้อมูลผู้เรียน</h2>
         <div class="form-card">
+            <label>จำนวนผู้เรียน<span class="req">*</span></label>
+            <div class="hint">หากน้องแต่ละคนเรียนคนละวิชา/เวลา กรุณากรอกฟอร์มแยกทีละคนนะคะ 💙</div>
+            <input type="text" id="countInput" name="entry.865359763" placeholder="เช่น 2 คน">
+            <div class="field-error" id="err-count">⚠️ กรุณากรอกข้อมูลนี้ก่อนส่งนะคะ</div>
+
             <label>ชื่อเล่นน้อง<span class="req">*</span></label>
-            <input type="text" id="nicknameInput" name="entry.34001935" placeholder="เช่น น้องมิว">
+            <div class="hint">โปรดระบุชื่อเล่นทุกคน</div>
+            <input type="text" id="nicknameInput" name="entry.34001935" placeholder="เช่น น้องมิว น้องนุ่น">
             <div class="field-error" id="err-nickname">⚠️ กรุณากรอกข้อมูลนี้ก่อนส่งนะคะ</div>
 
             <label>โรงเรียน / ระดับชั้น<span class="req">*</span></label>
             <input type="text" id="schoolInput" name="entry.1702565342" placeholder="เช่น ร.ร.ขอนแก่นวิทยายน / ม.3">
             <div class="field-error" id="err-school">⚠️ กรุณากรอกข้อมูลนี้ก่อนส่งนะคะ</div>
-
-            <label>จำนวนผู้เรียน<span class="req">*</span></label>
-            <div class="hint">หากน้องแต่ละคนเรียนคนละวิชา/เวลา กรุณากรอกฟอร์มแยกทีละคนนะคะ 💙</div>
-            <input type="text" id="countInput" name="entry.865359763" placeholder="เช่น 2 คน">
-            <div class="field-error" id="err-count">⚠️ กรุณากรอกข้อมูลนี้ก่อนส่งนะคะ</div>
         </div>
 
         <h2 class="section-title">📚 ข้อมูลการเรียน</h2>
@@ -332,9 +333,9 @@
     const dateInput = document.getElementById('startDate');
 
     const requiredFields = [
+        { type: 'text', el: document.getElementById('countInput'), err: 'err-count' },
         { type: 'text', el: document.getElementById('nicknameInput'), err: 'err-nickname' },
         { type: 'text', el: document.getElementById('schoolInput'), err: 'err-school' },
-        { type: 'text', el: document.getElementById('countInput'), err: 'err-count' },
         { type: 'text', el: document.getElementById('subjectInput'), err: 'err-subject' },
         { type: 'text', el: document.getElementById('scheduleInput'), err: 'err-schedule' },
         { type: 'date', el: document.getElementById('startDate'), err: 'err-date' },
