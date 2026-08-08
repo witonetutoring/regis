@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>แบบฟอร์มสมัครเรียน | WIT ONE Tutoring</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg-color: #fbfaf6;      /* ครีมอ่อน */
+        --primary-color: #142a46; /* น้ำเงินกรมท่า */
+        --accent-gold: #ab9575;   /* ทอง/เบจ */
+        --accent-green: #508b2b;  /* เขียว */
+        --white: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+        font-family: 'Prompt', sans-serif;
+        background-color: var(--bg-color);
+        color: var(--primary-color);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+    }
+    .container { max-width: 600px; margin: 0 auto; padding: 0 20px 50px; }
+
+    /* Header */
+    .header {
+        background-color: var(--primary-color);
+        color: var(--bg-color);
+        text-align: center;
+        padding: 30px 20px;
+        border-bottom: 5px solid var(--accent-gold);
+        margin-bottom: 24px;
+    }
+    .header h1 { margin: 0; font-size: 22px; font-weight: 600; }
+    .header p { margin: 6px 0 0; font-size: 14px; font-weight: 300; }
+
+    .intro {
+        text-align: center; font-size: 13px; color: #666;
+        margin: 0 0 28px; padding: 0 10px;
+    }
+
+    /* Section titles (matches course-price gold underline) */
+    .section-title {
+        font-size: 18px; font-weight: 600; text-align: center;
+        margin: 36px 0 16px; position: relative; color: var(--primary-color);
+    }
+    .section-title::after {
+        content: ''; display: block; width: 60px; height: 3px;
+        background-color: var(--accent-gold); margin: 8px auto 0; border-radius: 2px;
+    }
+
+    /* Form cards (matches course-card) */
+    .form-card {
+        background-color: var(--white);
+        border-radius: 12px;
+        padding: 22px 20px;
+        margin-bottom: 6px;
+        box-shadow: 0 4px 15px rgba(20, 42, 70, 0.05);
+        border-top: 4px solid var(--primary-color);
+    }
+    .form-card.gold-border { border-top-color: var(--accent-gold); }
+    .form-card.green-border { border-top-color: var(--accent-green); }
+
+    label {
+        display: block; font-size: 14px; font-weight: 500;
+        color: var(--primary-color); margin: 16px 0 6px;
+    }
+    label:first-of-type { margin-top: 2px; }
+    .req { color: var(--accent-green); margin-left: 2px; }
+    .hint { font-size: 12px; color: #888; margin: -2px 0 6px; }
+
+    input[type="text"], input[type="tel"], input[type="date"], textarea {
+        width: 100%; font-family: 'Prompt', sans-serif; font-size: 14.5px;
+        color: var(--primary-color); background: #f8f9fa;
+        border: 1px solid #eaeaea; border-radius: 8px;
+        padding: 12px 14px; outline: none;
+        transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    textarea { resize: vertical; min-height: 70px; font-weight: 400; }
+    input:focus-visible, textarea:focus-visible {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(20, 42, 70, 0.1);
+    }
+    input::placeholder, textarea::placeholder { color: #a9a9a9; font-weight: 300; }
+
+    /* Package picker -> styled like info-box, selected = green */
+    .pkg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 6px; }
+    .pkg-grid input { position: absolute; opacity: 0; pointer-events: none; }
+    .pkg-card {
+        display: block; text-align: center; background: #f8f9fa;
+        border: 1px solid #eaeaea; border-radius: 8px; padding: 14px 6px;
+        cursor: pointer; font-size: 13px; font-weight: 500; color: #666;
+        transition: all .15s ease;
+    }
+    .pkg-card .n { display: block; font-size: 19px; font-weight: 700; color: var(--primary-color); margin-bottom: 2px; }
+    .pkg-grid input:checked + .pkg-card {
+        background: #f1f7ec; border-color: var(--accent-green); color: var(--primary-color);
+    }
+    .pkg-grid input:checked + .pkg-card .n { color: var(--accent-green); }
+    .pkg-grid input:focus-visible + .pkg-card { box-shadow: 0 0 0 3px rgba(80,139,43,0.15); }
+
+    /* Source pills -> navy outline, selected = filled navy */
+    .pill-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .pill-group input { position: absolute; opacity: 0; pointer-events: none; }
+    .pill {
+        display: inline-flex; align-items: center; gap: 6px;
+        border: 1px solid #eaeaea; background: #f8f9fa; border-radius: 999px;
+        padding: 9px 16px; font-size: 13.5px; cursor: pointer; color: #666;
+        transition: all .15s ease;
+    }
+    .pill-group input:checked + .pill { background: var(--primary-color); border-color: var(--primary-color); color: #fff; }
+    .pill-group input:focus-visible + .pill { box-shadow: 0 0 0 3px rgba(20,42,70,0.15); }
+
+    /* Consent */
+    .consent { display: flex; gap: 12px; align-items: flex-start; }
+    .consent input { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; accent-color: var(--accent-gold); }
+    .consent label { margin: 0; font-weight: 400; font-size: 13.5px; color: var(--primary-color); }
+    .consent a { color: var(--accent-green); font-weight: 600; }
+
+    .note {
+        font-size: 12px; color: #888; background: #f5f5f5;
+        padding: 8px 12px; border-radius: 6px; margin-top: 16px; text-align: center;
+    }
+
+    /* CTA (matches course-price cta-btn exactly) */
+    .cta-btn {
+        display: block; width: 100%; text-align: center;
+        background-color: var(--accent-green); color: var(--white);
+        padding: 16px; border-radius: 10px; border: none;
+        font-family: 'Prompt', sans-serif; font-weight: 600; font-size: 16px;
+        margin-top: 26px; box-shadow: 0 4px 10px rgba(80, 139, 43, 0.3);
+        box-sizing: border-box; transition: transform 0.2s; cursor: pointer;
+    }
+    .cta-btn:active { transform: scale(0.98); }
+    .cta-btn:focus-visible { box-shadow: 0 0 0 3px rgba(20,42,70,0.25); }
+
+    /* Success state */
+    #successCard {
+        display: none; text-align: center;
+        background-color: var(--white); border-radius: 12px; padding: 40px 24px;
+        box-shadow: 0 4px 15px rgba(20, 42, 70, 0.05); border-top: 4px solid var(--accent-green);
+    }
+    #successCard .emoji { font-size: 40px; margin-bottom: 10px; }
+    #successCard h2 { font-size: 19px; color: var(--primary-color); margin: 0 0 8px; }
+    #successCard p { color: #666; font-size: 14px; margin: 0 0 20px; }
+    #successCard button {
+        background: none; border: 1px solid var(--primary-color); color: var(--primary-color);
+        font-family: 'Prompt', sans-serif; font-weight: 500; font-size: 14px;
+        padding: 10px 22px; border-radius: 999px; cursor: pointer;
+    }
+
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="header">
+    <h1>WIT ONE — แบบฟอร์มสมัครเรียน</h1>
+    <p>เรียนออนไลน์ สไตล์พี่สอนน้อง 💙</p>
+</div>
+
+<div class="container">
+    <p class="intro">📝 รบกวนกรอกข้อมูลเบื้องต้น เพื่อให้แอดมินคัดเลือกพี่ติวเตอร์ให้น้องนะคะ</p>
+
+    <form id="witForm"
+          action="https://docs.google.com/forms/d/e/1FAIpQLSegkc4Utgdo0N6X4_bRyJUhc8sb5HzHiXSw6CsaEd9qPhiJTg/formResponse"
+          method="POST"
+          target="hidden_iframe">
+
+        <h2 class="section-title">👤 ข้อมูลผู้เรียน</h2>
+        <div class="form-card">
+            <label>ชื่อเล่นน้อง<span class="req">*</span></label>
+            <input type="text" name="entry.34001935" required placeholder="เช่น น้องมิว">
+
+            <label>โรงเรียน / ระดับชั้น<span class="req">*</span></label>
+            <input type="text" name="entry.1702565342" required placeholder="เช่น ร.ร.ขอนแก่นวิทยายน / ม.3">
+
+            <label>จำนวนผู้เรียน<span class="req">*</span></label>
+            <div class="hint">หากน้องแต่ละคนเรียนคนละวิชา/เวลา กรุณากรอกฟอร์มแยกทีละคนนะคะ 💙</div>
+            <input type="text" name="entry.865359763" required placeholder="เช่น 1 คน">
+        </div>
+
+        <h2 class="section-title">📚 ข้อมูลการเรียน</h2>
+        <div class="form-card gold-border">
+            <label>วิชา และ เนื้อหาที่อยากเรียน<span class="req">*</span></label>
+            <input type="text" name="entry.530256367" required placeholder="เช่น คณิต ปูพื้นฐาน, ติวสอบกลางภาค">
+
+            <label>วันและเวลาที่สะดวกเรียน<span class="req">*</span></label>
+            <input type="text" name="entry.652092014" required placeholder="เช่น คณิต เสาร์ 18.00-19.00">
+
+            <label>วันที่พร้อมเริ่มเรียน<span class="req">*</span></label>
+            <input type="date" id="startDate" required>
+            <input type="hidden" id="date_year" name="entry.967698225_year">
+            <input type="hidden" id="date_month" name="entry.967698225_month">
+            <input type="hidden" id="date_day" name="entry.967698225_day">
+
+            <label>สนใจแพ็กเกจ<span class="req">*</span></label>
+            <div class="pkg-grid">
+                <div>
+                    <input type="radio" name="entry.54012991" value="ทดลอง 1 ชม." id="pkg1" required>
+                    <label for="pkg1" class="pkg-card"><span class="n">1</span>ทดลอง (ชม.)</label>
+                </div>
+                <div>
+                    <input type="radio" name="entry.54012991" value="10 ชม." id="pkg10">
+                    <label for="pkg10" class="pkg-card"><span class="n">10</span>ชั่วโมง</label>
+                </div>
+                <div>
+                    <input type="radio" name="entry.54012991" value="20 ชม." id="pkg20">
+                    <label for="pkg20" class="pkg-card"><span class="n">20</span>ชั่วโมง</label>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">📞 ข้อมูลการติดต่อ</h2>
+        <div class="form-card green-border">
+            <label>เบอร์โทรศัพท์ของน้อง</label>
+            <input type="tel" name="entry.1483830911" placeholder="0xx-xxx-xxxx">
+
+            <label>LINE ID ของน้อง</label>
+            <input type="text" name="entry.1671154467" placeholder="LINE ID">
+
+            <label>เบอร์โทรศัพท์ของผู้ปกครอง<span class="req">*</span></label>
+            <input type="tel" name="entry.529832383" required placeholder="0xx-xxx-xxxx">
+
+            <label>LINE ID ของผู้ปกครอง<span class="req">*</span></label>
+            <input type="text" name="entry.1329247105" required placeholder="LINE ID">
+
+            <label>รู้จัก WIT ONE จากช่องทางใด<span class="req">*</span></label>
+            <div class="pill-group">
+                <input type="radio" name="entry.34040224" value="Facebook" id="srcFb" required>
+                <label for="srcFb" class="pill">📘 Facebook</label>
+
+                <input type="radio" name="entry.34040224" value="Instagram" id="srcIg">
+                <label for="srcIg" class="pill">📸 Instagram</label>
+
+                <input type="radio" name="entry.34040224" value="เพื่อนแนะนำ" id="srcFriend">
+                <label for="srcFriend" class="pill">🧑‍🤝‍🧑 เพื่อนแนะนำ</label>
+
+                <input type="radio" name="entry.34040224" value="อื่นๆ" id="srcOther">
+                <label for="srcOther" class="pill">✨ อื่นๆ</label>
+            </div>
+
+            <label>ความต้องการเพิ่มเติม (ถ้ามี)</label>
+            <textarea name="entry.445854375" placeholder="เช่น ขอพี่ติวผู้หญิง/ผู้ชาย / ขอเลือกพี่ติวเตอร์"></textarea>
+        </div>
+
+        <h2 class="section-title">💙 ก่อนส่งใบสมัคร</h2>
+        <div class="form-card gold-border">
+            <div class="consent">
+                <input type="checkbox" name="entry.254056922" value="ยอมรับ" id="consent" required>
+                <label for="consent">
+                    ฉันได้อ่านและยอมรับ<a href="https://witonetutoring.github.io/T-C/" target="_blank" rel="noopener">เงื่อนไขการให้บริการของ WIT ONE</a>แล้ว<span class="req">*</span>
+                </label>
+            </div>
+        </div>
+
+        <button type="submit" class="cta-btn">ส่งใบสมัครเรียน</button>
+        <div class="note">ข้อมูลของคุณจะถูกส่งไปยังทีม WIT ONE โดยตรง 💙</div>
+    </form>
+
+    <div id="successCard">
+        <div class="emoji">🎉</div>
+        <h2>ส่งใบสมัครเรียบร้อยแล้ว!</h2>
+        <p>แอดมิน WIT ONE จะติดต่อกลับไปเร็วๆ นี้ ทางเบอร์หรือ LINE ที่แจ้งไว้นะคะ 💙</p>
+        <button onclick="location.reload()">กรอกอีกครั้ง</button>
+    </div>
+</div>
+
+<iframe name="hidden_iframe" style="display:none;" onload="handleIframeLoad()"></iframe>
+
+<script>
+    let submitted = false;
+    const form = document.getElementById('witForm');
+    const dateInput = document.getElementById('startDate');
+
+    form.addEventListener('submit', function () {
+        if (dateInput.value) {
+            const [y, m, d] = dateInput.value.split('-');
+            document.getElementById('date_year').value = y;
+            document.getElementById('date_month').value = parseInt(m, 10);
+            document.getElementById('date_day').value = parseInt(d, 10);
+        }
+        submitted = true;
+    });
+
+    function handleIframeLoad() {
+        if (submitted) {
+            form.style.display = 'none';
+            document.getElementById('successCard').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }
+</script>
+
+</body>
+</html>
